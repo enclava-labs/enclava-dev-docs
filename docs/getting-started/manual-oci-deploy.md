@@ -57,9 +57,19 @@ memory = "1Gi"
 path = "/health"
 interval = 30
 timeout = 5
+
+# Outbound network, fixed when the app is created. The default "restricted"
+# mode reaches only platform endpoints plus the allowlist below.
+# "public_internet" reaches any public IPv4 address (private ranges stay
+# blocked; there is no general IPv6 egress).
+# [egress]
+# mode = "public_internet"
+# allowlist = [{ host = "api.example.com", ports = [443] }]
 ```
 
 Set `command` to the process the image runs and `storage.paths` to the in-container paths that need persistent encrypted storage. Each `storage.paths` entry must be declared as a `VOLUME` in the image.
+
+Outbound network is fixed when you run `create`. The default, `restricted`, reaches only platform endpoints plus the hostnames in an `[egress] allowlist`. An app that calls hosts on the internet that you cannot list up front, such as an API client or a proxy, needs `mode = "public_internet"`. Private, link-local and metadata ranges stay blocked either way. To change the mode later, destroy the app and create it again.
 
 ## Image requirements
 
