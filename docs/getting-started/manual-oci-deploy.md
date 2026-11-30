@@ -221,7 +221,7 @@ enclava config set FEATURE_FLAG=enabled
 enclava config get
 ```
 
-`config set` accepts only inline `KEY=VALUE` arguments, which may enter local process listings and shell history; do not use it for sensitive plaintext. For sensitive values, redeploy with `deploy --set-file KEY=/secure/path/token`. Values travel directly from the CLI to your attested TEE; Enclava does not store or return their plaintext, and `config get` lists names only.
+`config set` accepts only inline `KEY=VALUE` arguments, which may enter local process listings and shell history; do not use it for sensitive plaintext. For sensitive values, redeploy with `deploy --set-file KEY=/secure/path/token`. Config values reach the workload's environment at its next boot (restart or redeploy; in password mode, after the subsequent unlock): set `FEATURE_FLAG=enabled`, then restart, and the process environment carries `FEATURE_FLAG=enabled`; a running app keeps its current environment until then. Every config value, including those delivered with `--set-file`, is placed in the environment - `--set-file` only keeps the value out of local process arguments and shell history. Values also remain readable as files under `/state/.enclava/config/<KEY>` for images that prefer files. Values travel directly from the CLI to your attested TEE; Enclava does not store or return their plaintext, and `config get` lists names only.
 
 ## Recovery
 
