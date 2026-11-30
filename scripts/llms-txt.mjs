@@ -13,7 +13,7 @@ const pages = walk('docs').filter(p => p !== 'docs/overview.md').sort();
 const section = p => (p.split('/').length === 2 ? 'Docs' : p.split('/')[1]);
 const groups = pages.reduce((acc, p) => ((acc[section(p)] ??= []).push(p), acc), {});
 // Order mirrors sidebars.ts: sections in sidebar order, pages by sidebar_position.
-const sectionOrder = ['getting-started', 'guides', 'concepts', 'reference'];
+const sectionOrder = ['getting-started', 'use-cases', 'guides', 'concepts', 'reference'];
 
 let out = `# Enclava Developer Documentation
 
@@ -22,7 +22,7 @@ let out = `# Enclava Developer Documentation
 
 - [Enclava Developer Documentation](/overview.md)
 `;
-const names = { concepts: 'Security Model' }; // sections whose label differs from the folder name
+const names = { concepts: 'Security Model', 'use-cases': 'Use cases' }; // sections whose label differs from the folder name
 const rank = g => { const i = sectionOrder.indexOf(g); return i === -1 ? 999 : i; };
 for (const [g, files] of Object.entries(groups).sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b)))
   out += `\n## ${names[g] ?? g.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}\n${files

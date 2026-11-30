@@ -64,6 +64,9 @@ If you don't have an account yet, [request access](https://enclava.dev/get-start
 - [How Enclava protects your app](./concepts/confidential-computing.md)
 
   What happens inside the TEE.
+- [Run a Routstr node](./use-cases/routstr-node.md)
+
+  A real service from deploy to proof: an AI inference proxy your users can check.
 
 </Cards>
 

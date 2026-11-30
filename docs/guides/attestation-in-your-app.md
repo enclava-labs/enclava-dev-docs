@@ -60,7 +60,8 @@ enclava verify https://<your-app-origin> --policy trust-policy.json
 ```
 
 …against a policy the *verifier* holds. Put the verify command on your page,
-link your published policy, and say which is which. The
+link your published policy, and say which is which. [Verify a running app](verify-a-running-app.md)
+is the full procedure, for operators and for their users. The
 [`attested-rng`](https://github.com/enclava-labs/confidential-app-examples/tree/main/attested-rng)
 example demonstrates the full pattern, including pointing users at how to
 check it.

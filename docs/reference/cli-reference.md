@@ -41,18 +41,22 @@ enclava config unset KEY [--app APP]
 ```
 
 Inline `config set` values may appear in process listings and shell history. Use
-`deploy --set-file KEY=PATH` for sensitive values. Template apps currently have no
-`config set` path.
+`deploy --set-file KEY=PATH` for sensitive values. Template apps have no
+`config set` path; deliver their config at deploy time with
+`template deploy --set KEY=VALUE` or `--set-file KEY=PATH`, which use the same
+channel to the TEE as `deploy`.
 
 ## Templates
 
 ```bash
 enclava template list [--json]
 enclava template deploy debian-ssh-frp --name shell --ssh-public-key-file ~/.ssh/id_ed25519.pub
+enclava template deploy routstr-node --name my-node --storage-password-file PATH \
+  --generate-log-key KEY_ID --log-private-key-file PATH   # zero-config template, encrypted logs
 enclava template ssh-command --name shell --wait [--json]
 ```
 
-`--json` prints machine-readable output — template details for `list`, deployment and endpoint details for `ssh-command`. See [Deploy a template](../getting-started/hosted-template.md).
+`--json` prints machine-readable output — template details for `list`, deployment and endpoint details for `ssh-command`. `template deploy` also takes `--set KEY=VALUE` / `--set-file KEY=PATH` for config the template accepts, `--storage-password-file` for an unattended claim, and either `--generate-log-key KEY_ID` (creates a log-encryption key and writes its private half to `--log-private-key-file`) or `--log-key KEY_ID` (selects an existing one). See [Deploy a template](../getting-started/hosted-template.md).
 
 ## Ownership and recovery
 

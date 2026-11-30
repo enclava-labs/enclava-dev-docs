@@ -59,3 +59,7 @@ enclava template ssh-command --name shell --wait --json
 ```
 
 Use `--json` when you script around template listing (`template list --json`), deploy status (`status --json`), endpoint readiness, or the SSH command (`template ssh-command --json`).
+
+## Other templates
+
+`enclava template list` shows every template Enclava offers. Some need no input at all: `routstr-node` deploys an AI inference proxy with its keys generated on first boot. Templates accept config at deploy time with `--set KEY=VALUE` or `--set-file KEY=PATH`, and encrypted logs with `--generate-log-key`. [Run a Routstr node](../use-cases/routstr-node.md) walks through one end to end.

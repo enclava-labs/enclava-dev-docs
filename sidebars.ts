@@ -15,10 +15,18 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Use cases',
+      items: [
+        'use-cases/routstr-node',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Guides',
       items: [
         'guides/console',
         'guides/attestation-in-your-app',
+        'guides/verify-a-running-app',
         'guides/storage-and-recovery',
         'guides/security-checklist',
         'guides/custom-domains',
