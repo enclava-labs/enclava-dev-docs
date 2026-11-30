@@ -112,7 +112,7 @@ List the models first, then send a request with a Cashu token in place of an API
 curl https://<domain>/v1/models
 curl https://<domain>/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -H "x-cashu: cashuBo2FteCJodHRwczovL21..." \
+  -H "x-cashu: <cashu-token>" \
   -d '{"model": "<model>", "messages": [{"role": "user", "content": "hello"}]}'
 ```
 
@@ -168,7 +168,7 @@ Publish `trust-policy.json` in a repository your users can read. Three groups of
 :::note For your users
 Put this on your node's page, next to a link to your policy:
 
-> This node runs the Routstr build published by Enclava's `routstr-node` template, inside an AMD SEV-SNP TEE. The host cannot read its memory or storage. Plain requests are visible to the model provider; encrypted requests are visible to no one but the provider's enclave. Check it yourself: `enclava verify https://<domain> --policy <link>`.
+> This node runs the Routstr build published by Enclava's `routstr-node` template, inside an AMD SEV-SNP TEE. The host cannot read its memory or storage. Plain requests are visible to the model provider; encrypted requests are visible to no one but the provider's enclave. Check it yourself: `enclava verify https://<domain> --policy <link>`. Every pin in that policy has a source you can check on its own — [Verify a running app](../guides/verify-a-running-app.md) says where each one comes from.
 :::
 
 ## Day two

@@ -11,7 +11,7 @@ enclava describe https://<app-origin> --policy-skeleton policy.json
 enclava verify   https://<app-origin> --policy policy.json
 ```
 
-`describe` observes. It fetches a fresh proof bundle from the app and prints what the TEE declares, without judging any of it:
+`describe` observes. It fetches a fresh proof bundle from the app and prints what the TEE declares, without judging any of it (output abridged):
 
 ```
 Enclava proof bundle v1 — observation, not appraisal
