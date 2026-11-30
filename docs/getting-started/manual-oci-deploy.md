@@ -237,13 +237,13 @@ Keep the backup outside the repository. `enclava recover --mnemonic-file …` ca
 
 ## Storage unlock
 
-By default your app's encrypted storage is protected by the password you set on the first deploy, and each restart needs an unlock. To let the app restart unattended, enable auto-unlock after the first deploy:
+By default your app's encrypted storage is protected by the password you set on the first deploy, and **every restart needs an unlock**:
 
 ```bash
-enclava auto-unlock enable --image ghcr.io/<org>/<repo>@sha256:<digest>
+enclava unlock --app <name> --password-file "$HOME/.enclava/my-app-storage-password"
 ```
 
-[Storage, unlock and recovery](../guides/storage-and-recovery.md) explains both modes and how recovery works.
+After a platform roll or node drain the app stays down until you run it, and clients see TLS connection errors while it is locked (the storage key also holds the app's TLS certificate). Auto-unlock — the old unattended path — is refused by current releases; [Storage, unlock and recovery](../guides/storage-and-recovery.md) explains why and how recovery works.
 
 ## Troubleshooting
 

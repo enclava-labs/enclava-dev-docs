@@ -13,7 +13,9 @@ Your app's persistent storage is encrypted, and the keys only exist inside your 
 | Mode | Behavior |
 | --- | --- |
 | `password` (default) | On the first deploy you claim the app with a password. Every restart needs an unlock with the same password. |
-| `auto` | The app unlocks itself on restart, but only after the TEE has passed attestation. Requires an existing password-mode claim. |
+| `auto` | **Unavailable.** `enclava auto-unlock enable` is refused — the old implementation let anyone who could read the platform's storage recompute the wrap key. Password mode is the only mode today. |
+
+While storage is locked the app is down and clients see TLS connection errors — the storage key also holds the app's TLS certificate. Unlock with `enclava unlock` (below).
 
 ### Password mode
 
@@ -38,18 +40,17 @@ enclava change-password --app my-app
 
 Password prompts go to stderr. If you capture output with `2>&1 | tee`, use the `--password-file` flags instead of the prompt.
 
-### Auto-unlock
+### Auto-unlock (removed for new use)
 
-Auto-unlock stores a second wrapped copy of the owner seed that is only released to your app after the TEE passes attestation and policy checks. The app then restarts without anyone entering a password.
+`enclava auto-unlock enable` is refused by current releases. The old implementation wrapped the owner seed under a key that anyone with read access to the platform's storage could recompute, which broke the promise that only your TEE can read your data. A secure opt-in is planned; until then every restart needs an unlock with your password.
 
-Because it wraps the existing seed, auto-unlock needs a password-mode claim first; `enclava create` rejects `auto` mode for a new app. Deploy in password mode, then enable it:
+If an app still runs in auto mode from an earlier release, convert it back to password mode:
 
 ```bash
-enclava auto-unlock enable --image <image>@sha256:<digest>
 enclava auto-unlock disable --image <image>@sha256:<digest>
 ```
 
-Auto-unlock is gated by attestation, not by TEE hardware sealing.
+then unlock the replacement guest with `enclava unlock`. The transition needs the app's local `enclava.toml`.
 
 ## Back up your recovery key
 

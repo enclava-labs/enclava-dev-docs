@@ -104,4 +104,4 @@ enclava status
 enclava logs
 ```
 
-If your app uses password-protected storage, the first deploy claims ownership and later restarts need an unlock. See [Storage, unlock and recovery](../guides/storage-and-recovery.md).
+If your app uses password-protected storage, the first deploy claims ownership and later restarts need an unlock with `enclava unlock --app <name>` — until then the app is down and clients see TLS connection errors. See [Storage, unlock and recovery](../guides/storage-and-recovery.md).
