@@ -61,7 +61,7 @@ enclava claim [--app APP] [--password-file PATH]
 enclava unlock [--app APP] [--password-file PATH]
 enclava recover [--app APP] [--mnemonic-file PATH] [--new-password-file PATH]
 enclava change-password [--app APP] [--current-password-file PATH] [--new-password-file PATH]
-enclava auto-unlock enable --image IMAGE@DIGEST   # refused: auto-unlock is disabled for new use
+enclava auto-unlock enable --image IMAGE@DIGEST [--password-file PATH]   # refused: auto-unlock is disabled for new use
 enclava auto-unlock disable --image IMAGE@DIGEST [--password-file PATH]  # convert a legacy auto app to password mode; needs local enclava.toml
 enclava key status [--json]
 enclava key setup --backup-out "$HOME/.enclava/org-signing-backup.json" [--passphrase-file PATH] [--new-passphrase-file PATH]  # create the org signing authority; required before a fresh org's first create

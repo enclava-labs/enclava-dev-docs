@@ -35,7 +35,7 @@ is a complete working example of this pattern.
 | Endpoint | Returns | Notes |
 | --- | --- | --- |
 | `GET /v1/attestation/info` | attestation type, runtime class, signed policy (url + sha256), AMD endorsement chain, trust model | mode-independent; the "what am I running in" card |
-| `GET /status` | `claims_verified`, ownership `state` (`locked`/`unlocked`), mode, error | 404s in auto-unlock mode and before init reports ready — degrade, don't crash |
+| `GET /status` | `claims_verified`, ownership `state` (`locked`/`unlocked`), mode, error | 404s in legacy auto-unlock mode and before init reports ready — degrade, don't crash |
 | `GET /v1/attestation?nonce=…&domain=…&leaf_spki_sha256=…` | nonce-bound attestation evidence for in-app verification | nonce is base64 32B; binds evidence to your domain and TLS leaf |
 | `GET /health` | liveness | |
 
