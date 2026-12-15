@@ -86,7 +86,7 @@ If you redeploy before step 1, verification fails until the policy lists the new
 
 To use v2:
 
-1. Update the CLI to `v0.1.24` or later: `enclava update`.
+1. Update the CLI to `v0.1.24` or later: `enclava update`. `v0.1.23` also asks for v2, but saves evidence differently (see [Saved evidence](#saved-evidence)).
 2. When a release listed above says its apps answer v2, add its values to your policy.
 3. Redeploy the app.
 
@@ -96,4 +96,4 @@ To use v2:
 
 `enclava verify --save-bundle <file>` saves a record that stands on its own: the run asks the app for a v1 bundle, which holds everything a later `enclava verify --bundle <file>` needs. That is also true for an app that answers v2.
 
-CLI `v0.1.23` is the exception. It saved the v2 response, which names separately served material, and `enclava verify --bundle <file>` fetches that material from the app again. That works only while the app still serves it: until the app is redeployed or restarted, and sometimes less, because the material is refreshed from time to time. Save new records with `v0.1.24` or later.
+CLI `v0.1.23` is the exception. It saved the v2 response, which names separately served material, and `enclava verify --bundle <file>` fetches that material from the app again. That works only while the app still serves it: until the app is redeployed or restarted, and sometimes less, because the material is refreshed from time to time. Save new records with `v0.1.24` or later. If you have to stay on `v0.1.23`, `enclava describe https://<app-origin> --save-bundle <file>` saves a record that stands on its own.
