@@ -46,6 +46,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'reference/cli-reference',
         'reference/glossary',
+        'reference/platform-releases',
       ],
     },
   ],

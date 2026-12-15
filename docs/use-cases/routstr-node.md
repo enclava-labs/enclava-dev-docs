@@ -159,7 +159,7 @@ enclava verify https://<domain> --policy trust-policy.json
 
 Publish `trust-policy.json` in a repository your users can read. Three groups of values go into it:
 
-- **The platform**: launch measurement, sidecar digests, platform release, policy-signing keys. Take them from what Enclava publishes for the platform, not from your node: the signed platform release in [`enclava-ops-manifests`](https://github.com/enclava-labs/enclava-ops-manifests) (`environments/<env>/base/platform-release.json`) carries the release version, the policy-signing key and the sidecar digests, and the [`enclava-canary`](https://github.com/enclava-labs/enclava-canary) repository shows a complete policy shape.
+- **The platform**: launch measurement, sidecar digests, platform release, policy-signing keys. Take them from what Enclava publishes for the platform, not from your node: [Platform Releases](../reference/platform-releases.md) lists them for each release, and the [`enclava-canary`](https://github.com/enclava-labs/enclava-canary) repository shows a complete policy shape.
 - **The image and signer**: the `routstr-node` template's digest and signer workflow. `enclava template list --json` publishes both, so users can compare your policy with the catalog instead of taking your word for it.
 - **Your deployment**: origin, organization and app IDs, org keyring. `enclava describe https://<domain> --policy-skeleton draft.json` fills them in.
 
