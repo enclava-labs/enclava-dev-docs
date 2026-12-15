@@ -68,7 +68,7 @@ A pass means all of the following held for the challenge the CLI issued:
 - That the app's code is correct or honest. Verification pins *which* code runs. Reading it is still your job.
 - Anything about the app's configuration: which upstreams, keys and settings its operator delivered.
 - That the app will keep running. The infrastructure can stop or restart it.
-- Anything after the moment of verification. Each run appraises one fresh challenge. `--save-bundle <file>` keeps that run's evidence as a historical record, and `enclava verify --bundle <file> --policy …` re-appraises that record without contacting the app.
+- Anything after the moment of verification. Each run appraises one fresh challenge. `--save-bundle <file>` keeps that run's evidence as a historical record, and `enclava verify --bundle <file> --policy …` re-appraises that record. For an app that answers proof bundle v2 the record does not stand on its own; see [Platform Releases](../reference/platform-releases.md#saved-evidence).
 
 ## When it fails
 

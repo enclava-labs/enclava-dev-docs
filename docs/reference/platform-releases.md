@@ -53,7 +53,7 @@ If you redeploy before step 1, verification fails until the policy lists the new
 
 ## Proof bundle v2
 
-`enclava verify` appraises a proof bundle the app returns. With version 2 an app can serve far more verifications per second than with version 1: one hardware quote answers many requests, and the material that does not change between requests is served separately. Your policy file stays as it is, v1 keeps working, and a single `enclava verify` run works as before. The contract and the measured capacity are in [`contracts-v2.md`](https://github.com/enclava-labs/cap/blob/main/docs/verification/contracts-v2.md).
+`enclava verify` appraises a proof bundle the app returns. With version 2 an app can serve far more verifications per second than with version 1: one hardware quote answers many requests, and the material that does not change between requests is served separately. Your policy file stays as it is and v1 keeps working. The contract and the measured capacity are in [`contracts-v2.md`](https://github.com/enclava-labs/cap/blob/main/docs/verification/contracts-v2.md).
 
 To use v2:
 
@@ -62,3 +62,9 @@ To use v2:
 3. Redeploy the app.
 
 `enclava verify` then asks for v2 on its own. For an app that does not offer it, it falls back to v1.
+
+### Saved evidence
+
+With v1, `enclava verify --save-bundle <file>` saves everything a later appraisal needs. With v2 it saves a small response that names the separately served material, and `enclava verify --bundle <file>` fetches that material from the app again. That works only while the app still serves it: until the app is redeployed or restarted, and sometimes less, because the material is refreshed from time to time.
+
+For a record that stands on its own, save it with `enclava describe https://<app-origin> --save-bundle <file>`. `describe` still fetches a complete v1 bundle, also from an app that answers v2.
