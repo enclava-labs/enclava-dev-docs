@@ -48,7 +48,7 @@ Your app runs as an ordinary container, but it only starts after these confident
 
 ## Start here
 
-If you don't have an account yet, [request access](https://enclava.dev/get-started).
+If you don't have an account yet, [create one](https://app.enclava.dev/login/register).
 
 <Cards>
 

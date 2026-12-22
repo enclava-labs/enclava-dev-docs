@@ -94,8 +94,8 @@ const config: Config = {
           html: '<span class="sr-only">GitHub</span>',
         },
         {
-          href: 'https://enclava.dev/get-started',
-          label: 'Request access',
+          href: 'https://app.enclava.dev/login/register',
+          label: 'Create account',
           position: 'right',
           className: 'navbar-cta',
         },

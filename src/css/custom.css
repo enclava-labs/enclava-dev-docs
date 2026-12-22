@@ -249,7 +249,7 @@ h1, h2, h3, h4, h5, h6 {
   color: hsl(var(--en-foreground));
 }
 
-/* "Request access" CTA pill */
+/* "Create account" CTA pill */
 .navbar__link.navbar-cta {
   margin-left: 0.75rem;
   height: 2.5rem;
