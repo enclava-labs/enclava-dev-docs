@@ -14,7 +14,7 @@ The Enclava console at [app.enclava.dev](https://app.enclava.dev/) and the `encl
 | `/cli/login` | Approve a CLI login. |
 | `/dashboard` | Organization overview, usage, and recent deployments. |
 | `/orgs/<org>/keyring` | The organization keyring: which deployment keys may deploy. |
-| `/orgs/<org>/billing` | Billing, credits, invoices, and Bitcoin payments. |
+| `/orgs/<org>/billing` | Billing, credits, invoices, and card or Bitcoin payments. |
 | `/apps/<name>` | App details and deployment history. |
 
 ## Logging in from the CLI
