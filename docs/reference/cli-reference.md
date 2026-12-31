@@ -136,3 +136,15 @@ enclava signer rotate SUBJECT [--confirmation-token TOKEN] [--issuer URL]
 ```
 
 Enclava uses your organization keyring and the pinned signer identity to decide whether the local CLI key can deploy and whether an image was produced by an authorized identity. The signer subject is typically a GitHub Actions workflow reference or an email.
+## Verification and CLI updates
+
+```bash
+enclava verify <HTTPS_ORIGIN> --policy PATH [--save-bundle PATH] [--json]
+enclava verify --bundle PATH --policy PATH [--json]
+enclava describe <HTTPS_ORIGIN_OR_BUNDLE_PATH> [--save-bundle PATH] [--policy-skeleton PATH]
+enclava update [--check | --yes]
+```
+
+`verify` appraises a running app (or a previously saved proof bundle via `--bundle`) against an independent trust policy. `--save-bundle` saves a standalone v1 proof bundle for later offline verification. `describe` prints the observed platform release, sidecar digests, measurements, and provenance identities for an app or saved bundle, and `--policy-skeleton` writes a starting policy file to review and pin. See [Verify a running app](../guides/verify-a-running-app.md) and [Platform Releases](./platform-releases.md).
+
+`update` checks GitHub releases for a newer `enclava` CLI binary, verifies its checksums (and Sigstore signature when `cosign` is installed), and replaces the installed binary. Pass `--check` to report availability without installing, or `--yes` to install without prompting.

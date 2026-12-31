@@ -12,6 +12,35 @@ An app stays on the release it was last deployed on. A new release reaches it at
 
 Newest first. Releases signed before 30 October 2026 are not listed.
 
+### `production-kata431-2026.12.22.1`
+
+Signed on 22 December 2026. Apps on this release answer proof bundle v1 and [v2](#proof-bundle-v2).
+
+Compared with `production-kata431-2026.12.15.1`, the release version and the attestation proxy digest changed. The other values are the same.
+
+```json
+{
+  "amd": {
+    "allowed_measurements": [
+      "6320ad306e4526b581ce19c818048e99ef90f0b71b6c1f5930bd4cb7fee5b57c053d0bc257e7cdb1c1105c90047fcc0e"
+    ]
+  },
+  "target": {
+    "attestation_proxy_digests": [
+      "sha256:84cb0171f8c4de3afc85be295593750618e0f66e9d500496c3def0c0e34e0731"
+    ],
+    "caddy_digests": [
+      "sha256:e4ab07ae747da4299053b180048b4645d4ecfbd76de06894c22aedc83c075ef6"
+    ],
+    "platform_release_versions": ["production-kata431-2026.12.22.1"],
+    "runtime_classes": ["kata-qemu-snp"]
+  },
+  "trusted_policy_signing_pubkeys": [
+    "a30aa9b38838966d9c977cc6be20d3aa6049af3f5ee85ac9d1e29575c84953f7"
+  ]
+}
+```
+
 ### `production-kata431-2026.12.15.1`
 
 Signed on 15 December 2026. Apps on this release answer proof bundle v1 and [v2](#proof-bundle-v2).
